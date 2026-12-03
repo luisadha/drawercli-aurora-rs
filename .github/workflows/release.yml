@@ -9,12 +9,13 @@ permissions:
   contents: write
 
 env:
-  BIN_NAME: drawercli-aurora-rs   # samakan dengan nama binary di Cargo.toml
+  BIN_NAME: drawercli-aurora-rs
 
 jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         target:
           - aarch64-linux-android
@@ -27,9 +28,20 @@ jobs:
         with:
           targets: ${{ matrix.target }}
 
-      - uses: taiki-e/install-action@cross
+      - name: Build (Android, NDK langsung)
+        if: matrix.target == 'aarch64-linux-android'
+        run: |
+          NDK_BIN="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$NDK_BIN/aarch64-linux-android24-clang"
+          export CC_aarch64_linux_android="$NDK_BIN/aarch64-linux-android24-clang"
+          export AR_aarch64_linux_android="$NDK_BIN/llvm-ar"
+          cargo build --release --target aarch64-linux-android
 
-      - name: Build
+      - uses: taiki-e/install-action@cross
+        if: matrix.target != 'aarch64-linux-android'
+
+      - name: Build (musl, via cross)
+        if: matrix.target != 'aarch64-linux-android'
         run: cross build --release --target ${{ matrix.target }}
 
       - name: Package
