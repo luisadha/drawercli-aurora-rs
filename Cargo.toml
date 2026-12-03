@@ -1,3 +1,13 @@
+[package]
+name = "drawercli-aurora-rs"
+version = "1.0.1"
+edition = "2026"
+
 [[bin]]
 name = "drawercli-aurora-rs"
-path = "main.rs"
+path = "src/main.rs"
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/{ version }/{ name }-{ target }.tar.gz"
+pkg-fmt = "tgz"
+bin-dir = "{ bin }{ binary-ext }"
