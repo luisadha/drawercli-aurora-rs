@@ -1,3 +1,11 @@
+# Launcher for Drawercli Aurora
+
+## Feature
+
+* Each app's drawable/icon
+
+* Fast because it's binary
+
 ## Install
 
 ```sh
