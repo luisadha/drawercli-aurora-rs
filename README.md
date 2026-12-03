@@ -1,13 +1,13 @@
 ## Install
 
 ```sh
-cargo install --git https://github.com/luisadha/drawercli-aurora
+cargo install --git https://github.com/luisadha/drawercli-aurora-rs
 ```
 
 Atau pasang versi tertentu (tag):
 
 ```sh
-cargo install --git https://github.com/luisadha/drawercli-aurora --tag 1.0.01
+cargo install --git https://github.com/luisadha/drawercli-aurora-rs --tag 1.0.01
 ```
 
 Binary otomatis masuk ke `~/.cargo/bin`, jadi pastikan folder itu ada di `PATH`.
@@ -15,8 +15,8 @@ Binary otomatis masuk ke `~/.cargo/bin`, jadi pastikan folder itu ada di `PATH`.
 ## Build
 
 ```sh
-git clone https://github.com/luisadha/drawercli-aurora
-cd drawercli-aurora
+git clone https://github.com/luisadha/drawercli-aurora-rs
+cd drawercli-aurora-rs
 cargo build --release
-cp target/release/drawercli-aurora ~/.local/bin/
+cp target/release/drawercli-aurora-rs ~/.local/bin/
 ```
