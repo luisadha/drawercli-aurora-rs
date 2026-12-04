@@ -18,7 +18,7 @@ fn shortcuts_dir() -> PathBuf {
 fn cache_dir() -> PathBuf {
     PathBuf::from(env::var("HOME").unwrap_or_default())
         .join(".cache")
-        .join("shortcuts-img")
+        .join("drawercli-aurora-rs-img")
 }
 
 /// Setara dengan manipulasi string bash: ambil package name dari baris `am start ... -n ...`
