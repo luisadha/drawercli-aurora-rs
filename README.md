@@ -28,3 +28,9 @@ cd drawercli-aurora-rs
 cargo build --release
 cp target/release/drawercli-aurora-rs ~/.local/bin/
 ```
+Ketergantungan
+* Instalasi pertamana drawercli aurora lihat url berikut
+* Termux Float
+
+# Usage
+chsh -s drawercli-aurora-rs
