@@ -33,7 +33,7 @@ fn login_shell_link() -> PathBuf {
 /// Benar kalau login shell sekarang adalah drawercli
 fn is_login_shell() -> bool {
     fs::read_link(login_shell_link())
-        .map(|t| t.file_name().is_some_and(|n| n == "drawercli"))
+        .map(|t| t.file_name().is_some_and(|n| n.to_string_lossy().starts_with("drawercli")))
         .unwrap_or(false)
 }
 
