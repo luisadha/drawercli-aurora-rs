@@ -18,9 +18,9 @@ The two versions have different requirements:
 | Version | Extra app needed | How you open it |
 |---|---|---|
 | [Drawercli Aurora](https://github.com/luisadha/drawercli-aurora) (original) | [Termux:Widget](https://github.com/termux/termux-widget) only | Tap an app in the home screen widget |
-| Drawercli Aurora RS (this project) | [Termux:Float](https://github.com/termux/termux-float) | Open the floating window and the launcher is there |
+| Drawercli Aurora RS (this project) | [Termux:Float](https://github.com/termux/termux-float), plus Termux:Widget installed for the app list | Open the floating window and the launcher is there |
 
-Termux:Float starts your **login shell**. Setting the launcher as that shell with `chsh -s drawercli-aurora-rs` is what makes it work in Termux:Float: the floating window opens straight into the app drawer, on top of whatever you are doing. Termux:Widget is not needed for this version.
+Termux:Float starts your **login shell**. Setting the launcher as that shell with `chsh -s drawercli-aurora-rs` is what makes it work in Termux:Float: the floating window opens straight into the app drawer, on top of whatever you are doing. You still need Termux:Widget **installed**, because the Drawercli Aurora installer that generates the app list exits without it. You don't need to add a widget to your home screen.
 
 > [!NOTE]
 > The login shell is shared, so regular Termux sessions also open the launcher. Press `Esc` to drop into bash.
@@ -30,13 +30,14 @@ Termux:Float starts your **login shell**. Setting the launcher as that shell wit
 | Requirement | Purpose |
 |---|---|
 | [Termux](https://github.com/termux/termux-app) | Base environment |
+| [Termux:Widget](https://github.com/termux/termux-widget) | Required by the Drawercli Aurora installer |
 | [Termux:Float](https://github.com/termux/termux-float) | Required: runs the launcher in a floating window through `chsh -s` |
 | [Drawercli Aurora](https://github.com/luisadha/drawercli-aurora) | Generates the app list in `~/.shortcuts` |
 | `fzf` 0.61 or newer | Selection menu |
 | `curl` | Downloads icons |
 | `rust` | Installation through `cargo` |
 
-Install Termux and Termux:Float from the same source (for example, both from F-Droid or both from GitHub), and allow Termux:Float to **display over other apps**.
+Install Termux, Termux:Widget, and Termux:Float from the same source (for example, both from F-Droid or both from GitHub), and allow Termux:Float to **display over other apps**.
 
 ## Installation
 
@@ -44,7 +45,7 @@ Install Termux and Termux:Float from the same source (for example, both from F-D
 
 ```sh
 pkg update
-pkg install rust fzf curl
+pkg install rust fzf curl wget aapt
 ```
 
 ### 2. Generate the app list
