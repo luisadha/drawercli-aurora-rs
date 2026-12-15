@@ -6,6 +6,10 @@ A terminal app launcher for [Drawercli Aurora](https://github.com/luisadha/drawe
   <img src="assets/img/0179.webp" alt="Deskripsi Gambar" width="500" />
 </p>
 
+<p align="center">
+  <img src="assets/img/preview.png" alt="Deskripsi Gambar" width="500" />
+</p>
+
 ## Features
 
 - **App icons** drawn directly in the terminal, no `chafa` needed
