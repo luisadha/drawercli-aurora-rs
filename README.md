@@ -2,6 +2,10 @@
 
 A terminal app launcher for [Drawercli Aurora](https://github.com/luisadha/drawercli-aurora). Pick an Android app from an `fzf` list with its icon, and open it with a single tap.
 
+<p align="center">
+  <img src="assets/img/0179.webp" alt="Deskripsi Gambar" width="500" />
+</p>
+
 ## Features
 
 - **App icons** drawn directly in the terminal, no `chafa` needed
