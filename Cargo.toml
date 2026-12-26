@@ -1,0 +1,7 @@
+[package]
+name = "drawercli-aurora-rs"
+version = "1.0.4"
+edition = "2021"
+
+[profile.release]
+strip = true
