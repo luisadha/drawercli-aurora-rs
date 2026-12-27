@@ -391,7 +391,7 @@ pub fn unlock(key: Option<&str>) -> i32 {
     let key = match key {
         Some(k) => k.to_string(),
         None => {
-            eprint!("License key: ");
+            eprint!("Buy a key: https://buy.polar.sh/polar_cl_0LgsLeSpu6YJ6cM4ZmWCYGy67aKxTRbp9T2cZ1OXHBb\nLicense key: ");
             let mut line = String::new();
             let _ = std::io::stdin().read_line(&mut line);
             line.trim().to_string()
