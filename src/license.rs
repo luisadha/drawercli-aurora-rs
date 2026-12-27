@@ -391,10 +391,7 @@ pub fn unlock(key: Option<&str>) -> i32 {
     let key = match key {
         Some(k) => k.to_string(),
         None => {
-            eprint!("Buy a key: https://buy.polar.sh/polar_cl_0LgsLeSpu6YJ6cM4ZmWCYGy67aKxTRbp9T2cZ1OXHBb\nLicense key: ");
-            let mut line = String::new();
-            let _ = std::io::stdin().read_line(&mut line);
-            line.trim().to_string()
+            ask_key()
         }
     };
     if key.is_empty() || !key.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-' || c == b'_') {
@@ -447,3 +444,28 @@ pub fn lock() -> i32 {
     0
 }
 
+
+fn ask_key() -> String {
+    const URL: &str = "https://buy.polar.sh/polar_cl_0LgsLeSpu6YJ6cM4ZmWCYGy67aKxTRbp9T2cZ1OXHBb";
+    let read = || {
+        let mut line = String::new();
+        let _ = std::io::stdin().read_line(&mut line);
+        line.trim().to_string()
+    };
+    eprint!("Buy a key:\n\n{URL}\n\nPaste your license key (or press Enter to buy): ");
+    let key = read();
+    if !key.is_empty() {
+        return key;
+    }
+    // tidak ditunggu: termux-clipboard-set bisa menggantung kalau Termux:API tidak ada
+    for cmd in ["termux-clipboard-set", "termux-open"] {
+        let _ = Command::new(cmd)
+            .arg(URL)
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn();
+    }
+    eprint!("\nLink copied and opened.\nLicense key: ");
+    read()
+}
